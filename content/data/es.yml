@@ -82,7 +82,7 @@ experience:
       - Coordino la alineación técnica entre 6 equipos de ingeniería, apoyando decisiones de arquitectura, estándares de ingeniería y onboarding de ingenieros.
       - Contribuyo al desarrollo backend con Java 21 y REST APIs en un entorno de seguros orientado a cloud.
       - Diseñé y propuse una iniciativa RAG para documentación técnica y de negocio usando Spring AI y LangChain4j.
-    tags: [Java 21, Spring Boot, Spring AI, LangChain4j, pgvector, REST APIs, Azure DevOps, OpenShift, PostgreSQL]
+    tags: [Java 21, Spring Boot, Spring AI, LangChain4j, Langfuse, ClickHouse, OpenTelemetry, pgvector, REST APIs, Azure DevOps, OpenShift, PostgreSQL]
     status: published
     order: 1
   - id: yape-bcp
@@ -175,17 +175,17 @@ skills:
     order: 4
   - id: data-messaging
     title: Datos y mensajería
-    skills: [Apache Kafka, Kafka Streams, Google Pub/Sub, PostgreSQL, Cosmos DB, SQL Server, Cassandra, Redis, Elasticsearch, Data Lake, pgvector]
+    skills: [Apache Kafka, Kafka Streams, Google Pub/Sub, PostgreSQL, Cosmos DB, SQL Server, Cassandra, Redis, Elasticsearch, Data Lake, ClickHouse, pgvector]
     status: published
     order: 5
   - id: observability
     title: Observabilidad
-    skills: [Datadog, Kibana, Dynatrace]
+    skills: [Datadog, Kibana, Dynatrace, OpenTelemetry]
     status: published
     order: 6
   - id: ai-focus
     title: Foco en IA
-    skills: [Spring AI, LangChain4j, Diseño RAG]
+    skills: [Spring AI, LangChain4j, Langfuse, Diseño RAG]
     status: published
     order: 7
 focus:
