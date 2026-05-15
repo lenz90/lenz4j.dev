@@ -1,0 +1,311 @@
+labels:
+  architectureNotes: Architecture Notes
+  badges: Focus areas
+  caseStudies: Case Studies
+  contact: Contact
+  currentFocus: Current Focus
+  downloadCv: Download CV
+  experience: Experience Summary
+  earlierExperience: Earlier Experience
+  github: GitHub
+  labs: Engineering Lab
+  linkedin: LinkedIn
+  projects: Projects
+  professionalSnapshot: Professional Snapshot
+  skills: Core Skills
+  switchLanguage: Switch to Spanish
+  printCv: Print / Save PDF
+  education: Education
+  languages: Languages
+  volunteer: Volunteer
+  certifications: Credentials
+navigation:
+  snapshot: Snapshot
+  experience: Experience
+  skills: Skills
+  focus: Focus
+profile:
+  name: Lizardo Enrique Mamani Sanchez
+  brand: lenz4j.dev
+  role: Senior Java Backend Engineer / Senior Software Engineer
+  headline: Senior Java Backend Engineer focused on APIs, payments, distributed systems, and cloud-oriented banking platforms.
+  summary: Passionate about technology and innovation, I build reliable backend systems through cloud architecture and solid software design, mainly with Java on Azure-based platforms. With 15+ years across banking, fintech, payments, and distributed systems, I align engineering decisions with business OKRs using pragmatic practices such as DDD, CQRS, Hexagonal Architecture, and TDD. I focus on clarity, technical sustainability, and continuous improvement, keeping simplicity at the center of delivery.
+  badges: [Java, Backend APIs, Payments, Banking, Distributed Systems, Architecture]
+  cv:
+    enabled: false
+snapshot:
+  - id: backend-engineering
+    title: Backend Engineering
+    summary: Java backend development for APIs, microservices, and platform capabilities in banking and fintech contexts.
+    tags: [Java, Spring Boot, APIs]
+    status: published
+    order: 1
+  - id: distributed-systems
+    title: Distributed Systems
+    summary: Experience with microservices, event-driven communication and reactive systems.
+    tags: [Microservices, Kafka, Pub/Sub]
+    status: published
+    order: 2
+  - id: payments-financial-platforms
+    title: Payments & Financial Platforms
+    summary: Backend work across digital payments, money transfers and banking platforms.
+    tags: [Payments, Banking, Fintech]
+    status: published
+    order: 3
+  - id: technical-coordination
+    title: Technical Coordination
+    summary: Support for engineering teams through standards, architecture decisions and onboarding.
+    tags: [Coordination, Standards, Support]
+    status: published
+    order: 4
+  - id: modernization
+    title: Architecture & Modernization
+    summary: Modernization experience using patterns such as Parallel Change and Canary Release.
+    tags: [Architecture, Modernization, Delivery]
+    status: published
+    order: 5
+  - id: ai-focus
+    title: AI-assisted Engineering Focus
+    summary: Current design focus on AI-assisted engineering and RAG for technical documentation.
+    tags: [Spring AI, LangChain4j, RAG Design]
+    status: published
+    order: 6
+experience:
+  - id: klagan-axa
+    company: K-Lagan / AXA Seguros
+    role: Lead Software Engineer
+    location: Barcelona, Spain
+    period: Sep 2025 - Present
+    title: Technical coordination and backend engineering
+    summary: Technical coordination, backend engineering, and RAG design proposal for documentation.
+    highlights:
+      - Coordinate technical alignment across 6 engineering teams, supporting architecture decisions, engineering standards, and onboarding for engineers.
+      - Contribute to Java 21 backend development and REST API work in a cloud-oriented insurance environment.
+      - Designed and proposed a RAG initiative for technical and business documentation using Spring AI and LangChain4j.
+    tags: [Java 21, Spring Boot, Spring AI, LangChain4j, pgvector, REST APIs, Azure DevOps, OpenShift, PostgreSQL]
+    status: published
+    order: 1
+  - id: yape-bcp
+    company: Yape / BCP
+    role: Senior Software Engineer
+    location: Lima, Peru
+    period: Dec 2023 - Sep 2025
+    title: Digital payments backend services
+    summary: Java backend services for digital payments and money transfers.
+    highlights:
+      - Developed and maintained backend services for digital payments and money transfers in fintech systems.
+      - Worked with Java, Spring Boot, Quarkus, Kafka Streams, Azure components, PostgreSQL, Cosmos DB, and Datadog.
+      - Participated in internal technical sessions on clean code, evolutionary architecture, API design, and mentoring.
+    tags: [Java 11/17/21, Spring Boot, Quarkus, NestJS, Kafka Streams, RxJava 3, Azure API Management, Microsoft Entra ID, Key Vault, Storage, Cosmos DB, Functions, PostgreSQL, Datadog, DDD]
+    status: published
+    order: 2
+  - id: bcp-cuotealo
+    company: Banco de Crédito del Perú / BCP
+    role: Technical Lead
+    location: Lima, Peru
+    period: Jan 2021 - Dec 2023
+    title: BNPL technical leadership
+    summary: Technical leadership for Cuotéalo, BCP's Buy Now Pay Later product.
+    highlights:
+      - Led technical work for backend APIs and microservices supporting BCP's Buy Now Pay Later product.
+      - Coordinated modernization work using Parallel Change and Canary Release patterns.
+      - Collaborated with business stakeholders and engineering teams on delivery and platform evolution.
+    tags: [Java 11, Spring Boot, Kafka, Angular, RxJava 2, Azure API Management, Microsoft Entra ID, Key Vault, Storage, Data Lake, App Services, Cosmos DB, HashiCorp Vault, SQL Server, Kibana, Dynatrace]
+    status: published
+    order: 3
+  - id: agora-pay
+    company: Agora Pay / Intercorp Retail
+    role: Senior Software Engineer
+    location: Lima, Peru
+    period: Feb 2020 - Jan 2021
+    title: Mobile payments backend services
+    summary: Backend services and event-driven communication for Agora Pay.
+    highlights:
+      - Built backend services and microservices supporting mobile and backend systems for Agora Pay.
+      - Worked with event-driven communication using Google Pub/Sub.
+      - Contributed across Java services, Kotlin/Firebase integrations, Redis, Elasticsearch, AWS, Azure DevOps, and Kibana.
+    tags: [Java 11, Microservices, Google Pub/Sub, Kotlin, Firebase, Elasticsearch, Redis, AWS, Azure DevOps, Kibana]
+    status: published
+    order: 4
+  - id: ntt-data-bcp
+    company: NTT DATA / BCP Project
+    role: Software Engineer
+    location: Lima, Peru
+    period: Nov 2017 - Sep 2019
+    title: Reactive banking microservices
+    summary: Reactive backend microservices for wholesale banking platforms.
+    highlights:
+      - Developed reactive backend microservices for wholesale banking platforms within an event-driven architecture.
+      - Contributed to architecture proposals aligned with long-term scalability.
+      - Worked with Java 8, Spring Boot, Apache Kafka, RxJava 2, Angular, Azure Cloud, AKS, and Cassandra.
+    tags: [Java 8, Spring Boot, Apache Kafka, RxJava 2, Angular, Azure Cloud, AKS, Cassandra]
+    status: published
+    order: 5
+earlierExperience:
+  - id: enterprise-java-2011-2017
+    company: Ayesa, TeamSoft SAC, MDP Consulting, 3DEV, B&G, Boticas Peruanas FASA
+    role: Java Programmer
+    location: Lima, Peru
+    period: Oct 2011 - Nov 2017
+    title: Enterprise Java, portals, integrations, and service orchestration
+    summary: Earlier enterprise software experience across Java portals, backend services, payment gateway integration, credit bureau decision services, service orchestration, migrations, and data support for clients/projects including Claro Peru, MiClaro, CULQI, DataCredito, Sentinel, Equifax, Profuturo, TICORP / Grupo Romero, Alicorp, Komatsu Mitsui, Nissan Maquinarias, and FASA.
+    tags: [Java, Java EE, Spring MVC, WebLogic, DataPower, OSB, Liferay, Oracle, PostgreSQL, DB2, C#, Enterprise Integrations]
+    status: published
+    order: 1
+skills:
+  - id: core-strengths
+    title: Core strengths
+    skills: [Java backend engineering, API design, Payments and banking platforms, Microservices, Distributed systems, Technical coordination]
+    status: published
+    order: 1
+  - id: backend
+    title: Backend
+    skills: [Java 8/11/17/21, Spring Boot, Quarkus, REST APIs, RxJava 2/3, Kotlin, NestJS]
+    status: published
+    order: 2
+  - id: architecture
+    title: Architecture
+    skills: [Microservices, DDD, API Design, Evolutionary Architecture, Parallel Change, Canary Release]
+    status: published
+    order: 3
+  - id: cloud-devops
+    title: Cloud & DevOps
+    skills: [Azure API Management, Microsoft Entra ID, Key Vault, Azure Storage, Azure Functions, App Services, Azure DevOps, OpenShift, AKS, AWS]
+    status: published
+    order: 4
+  - id: data-messaging
+    title: Data & Messaging
+    skills: [Apache Kafka, Kafka Streams, Google Pub/Sub, PostgreSQL, Cosmos DB, SQL Server, Cassandra, Redis, Elasticsearch, Data Lake, pgvector]
+    status: published
+    order: 5
+  - id: observability
+    title: Observability
+    skills: [Datadog, Kibana, Dynatrace]
+    status: published
+    order: 6
+  - id: ai-focus
+    title: AI focus
+    skills: [Spring AI, LangChain4j, RAG Design]
+    status: published
+    order: 7
+focus:
+  - id: ai-assisted-engineering
+    title: AI-assisted software engineering
+    summary: Current focus on practical AI support for engineering workflows, documentation, and developer productivity.
+    tags: [AI, Engineering]
+    status: published
+    order: 1
+  - id: rag-design
+    title: RAG design for documentation
+    summary: Design exploration for retrieval-augmented access to technical and business documentation.
+    tags: [RAG, Spring AI, LangChain4j]
+    status: published
+    order: 2
+  - id: living-cv
+    title: Portfolio platform as living CV
+    summary: This site is structured as a maintainable professional platform that can evolve with real published work.
+    tags: [Portfolio, Content]
+    status: published
+    order: 3
+  - id: architecture-docs
+    title: Architecture documentation and ADRs
+    summary: Ongoing focus on clearer architecture documentation, decision records and technical governance.
+    tags: [ADRs, Architecture]
+    status: published
+    order: 4
+  - id: java-modernization
+    title: Java ecosystem modernization
+    summary: Continued focus on modern Java, Spring ecosystem practices, and backend platform evolution.
+    tags: [Java, Spring]
+    status: published
+    order: 5
+projects: []
+caseStudies: []
+labs: []
+architectureNotes: []
+education:
+  - id: unir-master
+    title: Master in Mathematical Engineering and Computing
+    detail: UNIR
+    meta: Sep 2023 - Sep 2025
+    status: published
+    order: 1
+  - id: utp-bachelor
+    title: Bachelor in Industrial Engineering
+    detail: Universidad Tecnológica del Perú
+    meta: Jan 2015 - Sep 2020
+    status: published
+    order: 2
+  - id: ef-english
+    title: Intensive English Program
+    detail: EF Education First, Cambridge, United Kingdom
+    meta: Apr 2025 - Sep 2025
+    status: published
+    order: 3
+languages:
+  - id: spanish
+    title: Spanish
+    detail: Native
+    status: published
+    order: 1
+  - id: english
+    title: English
+    detail: B1 conversational/intermediate
+    status: published
+    order: 2
+volunteer:
+  - id: firefighter-roma-2
+    title: Volunteer firefighter
+    detail: Compañía de Bomberos Roma 2, Peru
+    status: published
+    order: 1
+certifications:
+  - id: microsoft-azure-fundamentals
+    title: "Microsoft Certified: Azure Fundamentals"
+    issuer: Microsoft
+    meta: Issued 2021
+    url: https://www.credly.com/badges/541cc523-905c-489e-9c85-1bc90c20e240/public_url
+    status: published
+    order: 1
+  - id: modern-java-mastery
+    title: Modern Java Mastery
+    issuer: O'Reilly Media
+    meta: Issued 2025
+    url: https://www.credly.com/badges/1c810e33-4e45-49d7-892c-846690e4ec84/public_url
+    status: published
+    order: 2
+  - id: designing-distributed-systems
+    title: Designing Distributed Systems
+    issuer: O'Reilly Media
+    meta: Issued 2026
+    url: https://www.credly.com/badges/137cfd15-1a08-4f24-a35b-f1c6a9faf36b/public_url
+    status: published
+    order: 3
+  - id: kafka-real-time-event-systems
+    title: "Kafka: Real-Time Event Systems"
+    issuer: O'Reilly Media
+    meta: Issued 2026
+    url: https://www.credly.com/badges/065c40fe-8df5-47a9-8e84-8d4ba5fb7835/public_url
+    status: published
+    order: 4
+  - id: spring-ai
+    title: Spring AI
+    issuer: O'Reilly Media
+    meta: Issued 2025
+    url: https://www.credly.com/badges/80b04d49-49ed-4762-a6f7-c24dcb0f7375/public_url
+    status: published
+    order: 5
+  - id: ibm-microservices-specialist
+    title: IBM Microservices Specialist
+    issuer: Coursera / IBM
+    meta: Issued 2019
+    url: https://www.credly.com/badges/b91e5609-4259-4b5c-97a3-ed0223cb3a76/public_url
+    status: published
+    order: 6
+contact:
+  github: https://github.com/lenz90
+  linkedin: https://www.linkedin.com/in/lenz90
+  email: lenz.90@gmail.com
+  phone: "+51 994 313 610"
+  phoneLabel: Peru / WhatsApp
+  brand: lenz4j.dev

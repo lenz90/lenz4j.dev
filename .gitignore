@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+
+# production
+build/
+
+# local env
+.env*
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.codex/
+
+# IDE
+.idea/
+
+# typescript
+*.tsbuildinfo
+
+# os
+.DS_Store
+Thumbs.db
