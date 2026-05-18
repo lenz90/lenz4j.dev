@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CurrentFocusSection } from "@/components/sections/current-focus-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
+import { ExperienceSearchSection } from "@/components/sections/experience-search-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { OptionalContentSection } from "@/components/sections/optional-content-section";
 import { SkillsSection } from "@/components/sections/skills-section";
@@ -27,6 +28,7 @@ export default async function HomePage({ params }: PageProps) {
     <main>
       <SiteHeader locale={locale} navigation={dictionary.navigation} />
       <HeroSection contact={dictionary.contact} labels={dictionary.labels} profile={dictionary.profile} />
+      <ExperienceSearchSection search={dictionary.experienceSearch} />
       <SnapshotSection items={dictionary.snapshot} labels={dictionary.labels} />
       <ExperienceSection entries={dictionary.experience} labels={dictionary.labels} />
       <SkillsSection groups={dictionary.skills} labels={dictionary.labels} />

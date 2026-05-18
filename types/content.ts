@@ -19,6 +19,7 @@ export type PublishableItem = {
 
 export type ProfileContent = {
   name: string;
+  displayName: string;
   brand: string;
   role: string;
   headline: string;
@@ -28,6 +29,11 @@ export type ProfileContent = {
     enabled: boolean;
     href?: string;
   };
+};
+
+export type ExperienceSearchPreviewContent = {
+  label: string;
+  message: string;
 };
 
 export type ExperienceEntry = PublishableItem & {
@@ -107,6 +113,7 @@ export type SiteDictionary = {
   labels: Labels;
   navigation: NavigationLabels;
   profile: ProfileContent;
+  experienceSearch: ExperienceSearchPreviewContent;
   snapshot: PublishableItem[];
   experience: ExperienceEntry[];
   earlierExperience: ExperienceEntry[];

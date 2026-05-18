@@ -4,27 +4,41 @@ import { CvPage } from "@/components/cv/cv-page";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ExperienceSection } from "@/components/sections/experience-section";
+import { ExperienceSearchSection } from "@/components/sections/experience-search-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { OptionalContentSection } from "@/components/sections/optional-content-section";
 import { getDictionaries, getDictionary, validateDictionaries } from "@/i18n/dictionaries";
 import type { PublishableItem } from "@/types/content";
 
 describe("portfolio v1", () => {
-  it("renders the English hero with the real name", () => {
+  it("renders the English hero with the public display name", () => {
     const dictionary = getDictionary("en");
 
     render(<HeroSection contact={dictionary.contact} labels={dictionary.labels} profile={dictionary.profile} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Lizardo Enrique Mamani Sanchez" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Lizardo Mamani" })).toBeInTheDocument();
     expect(screen.getByText(/Passionate about technology and innovation/)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Portrait of Lizardo Mamani" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: dictionary.labels.linkedin })).toHaveAttribute(
+      "href",
+      dictionary.contact.linkedin,
+    );
+    expect(screen.getByRole("link", { name: dictionary.labels.github })).toHaveAttribute(
+      "href",
+      dictionary.contact.github,
+    );
+    expect(screen.getByRole("link", { name: dictionary.labels.contact })).toHaveAttribute(
+      "href",
+      `mailto:${dictionary.contact.email}`,
+    );
   });
 
-  it("renders the Spanish hero with the real name", () => {
+  it("renders the Spanish hero with the public display name", () => {
     const dictionary = getDictionary("es");
 
     render(<HeroSection contact={dictionary.contact} labels={dictionary.labels} profile={dictionary.profile} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Lizardo Enrique Mamani Sanchez" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Lizardo Mamani" })).toBeInTheDocument();
   });
 
   it("does not render the Projects section when projects are empty", () => {
@@ -58,6 +72,32 @@ describe("portfolio v1", () => {
     expect(container).toBeEmptyDOMElement();
     expect(screen.queryByText("Draft Project")).not.toBeInTheDocument();
     expect(screen.queryByText("Planned Project")).not.toBeInTheDocument();
+  });
+
+  it("renders the English AI search preview as a compact in-progress note", () => {
+    const dictionary = getDictionary("en");
+
+    render(<ExperienceSearchSection search={dictionary.experienceSearch} />);
+
+    expect(screen.getByRole("note", { name: "AI search in progress" })).toBeInTheDocument();
+    expect(
+      screen.getByText("AI search is in progress. I am currently designing this experience; it is not active yet."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /search/i })).not.toBeInTheDocument();
+  });
+
+  it("renders the Spanish AI search preview as a compact in-progress note", () => {
+    const dictionary = getDictionary("es");
+
+    render(<ExperienceSearchSection search={dictionary.experienceSearch} />);
+
+    expect(screen.getByRole("note", { name: "Búsqueda con IA en progreso" })).toBeInTheDocument();
+    expect(
+      screen.getByText("La búsqueda con IA está en progreso. Actualmente estoy diseñando esta experiencia; todavía no está activa."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /búsqueda/i })).not.toBeInTheDocument();
   });
 
   it("renders published projects when present", () => {
@@ -97,6 +137,24 @@ describe("portfolio v1", () => {
     expect(yapeCard).not.toBeNull();
     expect(within(yapeCard as HTMLElement).getByText("Senior Software Engineer")).toBeInTheDocument();
     expect(within(yapeCard as HTMLElement).queryByText("Lead Software Engineer")).not.toBeInTheDocument();
+  });
+
+  it("keeps exact public role naming for current key roles", () => {
+    const dictionary = getDictionary("en");
+
+    render(<ExperienceSection entries={dictionary.experience} labels={dictionary.labels} />);
+
+    const klaganCard = screen.getByText("K-Lagan / AXA Seguros").closest("article");
+    const yapeCard = screen.getByText("Yape / BCP").closest("article");
+    const bcpCard = screen.getByText("Banco de Crédito del Perú / BCP").closest("article");
+
+    expect(klaganCard).not.toBeNull();
+    expect(yapeCard).not.toBeNull();
+    expect(bcpCard).not.toBeNull();
+    expect(within(klaganCard as HTMLElement).getByText("Lead Software Engineer")).toBeInTheDocument();
+    expect(within(yapeCard as HTMLElement).getByText("Senior Software Engineer")).toBeInTheDocument();
+    expect(within(yapeCard as HTMLElement).queryByText("Lead Software Engineer")).not.toBeInTheDocument();
+    expect(within(bcpCard as HTMLElement).getByText("Technical Lead")).toBeInTheDocument();
   });
 
   it("does not use production RAG wording in v1", () => {

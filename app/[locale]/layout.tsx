@@ -16,8 +16,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const title =
     locale === "es"
-      ? "Lizardo Enrique Mamani Sanchez | Ingeniero Backend Java Senior"
-      : "Lizardo Enrique Mamani Sanchez | Senior Java Backend Engineer";
+      ? "Lizardo Mamani | Ingeniero Backend Java Senior"
+      : "Lizardo Mamani | Senior Java Backend Engineer";
 
   return {
     title,
