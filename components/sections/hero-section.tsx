@@ -1,5 +1,7 @@
-import { StatusPill } from "@/components/ui/status-pill";
-import { TagList } from "@/components/ui/tag-list";
+import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
 import type { ContactContent, Labels, ProfileContent } from "@/types/content";
 
 type HeroSectionProps = {
@@ -12,44 +14,53 @@ export function HeroSection({ profile, contact, labels }: HeroSectionProps) {
   const showCv = profile.cv.enabled && Boolean(profile.cv.href);
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
-      <div className="grid gap-5 border-b border-slate-200 pb-6 lg:grid-cols-[1fr_280px]">
-        <div className="min-w-0">
-          <div className="mb-3 flex flex-wrap gap-2">
-            <StatusPill label="Senior Java Backend Engineer" tone="primary" />
-            <StatusPill label="Payments / fintech" />
-            <StatusPill label="Cloud-oriented systems" />
+    <section className="relative overflow-hidden pb-10 pt-10 sm:pb-14 sm:pt-14">
+      <Container>
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+          <div className="relative mb-6">
+            <div className="absolute inset-[-14px] rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] blur-sm" aria-hidden="true" />
+            <div className="relative size-36 overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_70px_var(--shadow)] sm:size-44">
+              <Image
+                alt={`Portrait of ${profile.displayName}`}
+                className="object-cover"
+                fill
+                priority
+                sizes="(min-width: 640px) 176px, 144px"
+                src="/profile/lizardo-mamani.webp"
+              />
+            </div>
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{profile.name}</h1>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-800">{profile.headline}</p>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{profile.summary}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {showCv ? (
-              <a className="rounded-[6px] bg-blue-600 px-3 py-2 text-sm font-semibold text-white" href={profile.cv.href}>
-                {labels.downloadCv}
-              </a>
-            ) : null}
-            <a className="text-sm font-semibold text-blue-700 hover:text-blue-800" href={contact.linkedin} rel="noreferrer" target="_blank">
+          <div className="mb-4 flex flex-wrap justify-center gap-2">
+            <Badge tone="accent">Senior Java Backend Engineer</Badge>
+            <Badge>Payments / fintech</Badge>
+            <Badge>Cloud-oriented systems</Badge>
+          </div>
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl">
+            {profile.displayName}
+          </h1>
+          <p className="mt-4 max-w-3xl text-lg leading-8 text-[var(--text)]">{profile.headline}</p>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--muted)] sm:text-base">{profile.summary}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {showCv ? <Button href={profile.cv.href}>{labels.downloadCv}</Button> : null}
+            <Button href={contact.linkedin} rel="noreferrer" target="_blank" variant="secondary">
               {labels.linkedin}
-            </a>
-            <span className="text-slate-300" aria-hidden="true">/</span>
-            <a className="text-sm font-semibold text-blue-700 hover:text-blue-800" href={contact.github} rel="noreferrer" target="_blank">
+            </Button>
+            <Button href={contact.github} rel="noreferrer" target="_blank" variant="secondary">
               {labels.github}
-            </a>
-            <span className="text-slate-300" aria-hidden="true">/</span>
-            <a className="text-sm font-semibold text-blue-700 hover:text-blue-800" href={`mailto:${contact.email}`}>
+            </Button>
+            <Button href={`mailto:${contact.email}`} variant="ghost">
               {labels.contact}
-            </a>
+            </Button>
           </div>
+          <aside className="mt-7 flex max-w-3xl flex-wrap justify-center gap-2 text-sm" aria-label={labels.badges}>
+            <Badge tone="success">{profile.role}</Badge>
+            {profile.badges.map((badge) => (
+              <Badge key={badge}>{badge}</Badge>
+            ))}
+          </aside>
         </div>
-        <aside className="text-sm">
-          <p className="font-semibold text-slate-950">{profile.role}</p>
-          <p className="mt-1 text-slate-500">{profile.brand}</p>
-          <div className="mt-3">
-            <TagList ariaLabel={labels.badges} tags={profile.badges} />
-          </div>
-        </aside>
-      </div>
+      </Container>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[var(--border)]" aria-hidden="true" />
     </section>
   );
 }

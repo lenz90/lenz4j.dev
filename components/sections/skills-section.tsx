@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { SectionShell } from "@/components/ui/section-shell";
 import { getPublishedItems } from "@/lib/content";
 import type { Labels, SkillGroup } from "@/types/content";
@@ -16,12 +17,21 @@ export function SkillsSection({ groups, labels }: SkillsSectionProps) {
 
   return (
     <SectionShell id="skills" title={labels.skills}>
-      <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {publishedGroups.map((group) => (
-          <section className="border-b border-slate-100 pb-3" key={group.id}>
-            <h2 className="text-sm font-semibold text-slate-950">{group.title}</h2>
-            <p className="mt-1 text-sm leading-6 text-slate-600">{group.skills.join(", ")}</p>
-          </section>
+          <Card className="p-5" as="section" key={group.id}>
+            <h2 className="text-sm font-semibold text-[var(--text)]">{group.title}</h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <span
+                  className="rounded-[6px] border border-[var(--border)] bg-[var(--surface-soft)] px-2.5 py-1 text-xs text-[var(--muted)]"
+                  key={skill}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </Card>
         ))}
       </div>
     </SectionShell>

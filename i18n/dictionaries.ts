@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type {
   CvFact,
   Certification,
+  ExperienceSearchPreviewContent,
   ExperienceEntry,
   Labels,
   NavigationLabels,
@@ -76,6 +77,7 @@ function loadDictionary(locale: Locale): SiteDictionary {
     labels: validateLabels(dictionary.labels, locale),
     navigation: validateNavigation(dictionary.navigation, locale),
     profile: validateProfile(dictionary.profile, locale),
+    experienceSearch: validateExperienceSearch(dictionary.experienceSearch, locale),
     snapshot: validatePublishableItems(dictionary.snapshot, `${locale}.snapshot`),
     experience: validateExperience(dictionary.experience, `${locale}.experience`),
     earlierExperience: validateExperience(dictionary.earlierExperience, `${locale}.earlierExperience`),
@@ -91,6 +93,15 @@ function loadDictionary(locale: Locale): SiteDictionary {
     certifications: validateCertifications(dictionary.certifications, `${locale}.certifications`),
     contact: validateContact(dictionary.contact, locale),
   };
+}
+
+function validateExperienceSearch(value: unknown, context: string): ExperienceSearchPreviewContent {
+  const search = asRecord(value, `${context}.experienceSearch`);
+  for (const key of ["label", "message"] as const) {
+    requireString(search[key], `${context}.experienceSearch.${key}`);
+  }
+
+  return search as ExperienceSearchPreviewContent;
 }
 
 function validateLocalePair(en: SiteDictionary, es: SiteDictionary): void {
@@ -157,7 +168,7 @@ function validateNavigation(value: unknown, context: string): NavigationLabels {
 
 function validateProfile(value: unknown, context: string): ProfileContent {
   const profile = asRecord(value, `${context}.profile`);
-  for (const key of ["name", "brand", "role", "headline", "summary"] as const) {
+  for (const key of ["name", "displayName", "brand", "role", "headline", "summary"] as const) {
     requireString(profile[key], `${context}.profile.${key}`);
   }
   requireStringArray(profile.badges, `${context}.profile.badges`);

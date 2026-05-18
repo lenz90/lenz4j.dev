@@ -12,7 +12,7 @@ export function TagList({ tags, ariaLabel }: TagListProps) {
     <ul aria-label={ariaLabel} className="flex flex-wrap gap-2">
       {tags.map((tag) => (
         <li
-          className="rounded-[6px] border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-600"
+          className="rounded-[6px] border border-[var(--border)] bg-[var(--surface-soft)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--muted)]"
           key={tag}
         >
           {tag}

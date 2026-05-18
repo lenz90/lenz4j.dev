@@ -26,6 +26,7 @@ navigation:
   focus: Focus
 profile:
   name: Lizardo Enrique Mamani Sanchez
+  displayName: Lizardo Mamani
   brand: lenz4j.dev
   role: Senior Java Backend Engineer / Senior Software Engineer
   headline: Senior Java Backend Engineer focused on APIs, payments, distributed systems, and cloud-oriented banking platforms.
@@ -33,6 +34,9 @@ profile:
   badges: [Java, Backend APIs, Payments, Banking, Distributed Systems, Architecture]
   cv:
     enabled: false
+experienceSearch:
+  label: AI search in progress
+  message: AI search is in progress. I am currently designing this experience; it is not active yet.
 snapshot:
   - id: backend-engineering
     title: Backend Engineering
@@ -307,5 +311,5 @@ contact:
   linkedin: https://www.linkedin.com/in/lenz90
   email: lenz.90@gmail.com
   phone: "+51 994 313 610"
-  phoneLabel: Cel
+  phoneLabel: Peru / WhatsApp
   brand: lenz4j.dev
